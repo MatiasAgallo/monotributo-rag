@@ -67,7 +67,6 @@ cd rag-monotributo-afip
 ### 2. Crear entorno virtual (opcional)
 ```bash
 python -m venv venv
-source venv/bin/activate  # Linux/Mac
 venv\Scripts\activate     # Windows
 ```
 
@@ -121,9 +120,3 @@ Algunas preguntas sugeridas:
 ## Autor
 **Matías Gallo**  
 Challenge Final – Programa Get Talent (Pi Data)
-
----
-
-## Disclaimer
-Este sistema no reemplaza el asesoramiento profesional ni la información oficial de AFIP.  
-Para consultas formales, visite: https://www.afip.gob.ar
