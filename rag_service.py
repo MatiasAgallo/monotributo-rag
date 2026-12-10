@@ -21,23 +21,19 @@ class RAGService:
         return any(greeting in question_lower for greeting in greetings) and len(question_lower.split()) <= 3
     
     def _is_inappropriate(self, question: str) -> bool:
-        """Detecta contenido inapropiado"""
-        inappropriate = ['insulto', 'idiota', 'estúpido', 'evadir', 'trucos fiscales']
+        """Detecta palabras inapropiado"""
+        inappropriate = ['insulto', 'idiota', 'estúpido', 'boludo', 'pelotudo']
         return any(word in question.lower() for word in inappropriate)
     
     def query(self, question: str) -> Dict:
         """
         Procesa una consulta completa siguiendo arquitectura RAG:
-        1. Retrieval: Buscar documentos relevantes
-        2. Augmentation: Preparar contexto enriquecido
-        3. Generation: Generar respuesta con LLM
         """
         try:
-            # Validaciones previas de IA Responsable
             if self._is_greeting(question):
                 return {
                     "question": question,
-                    "answer": "Hola! Soy tu asistente para consultas sobre Monotributo de AFIP. ¿En qué puedo ayudarte?",
+                    "answer": "Hola! Soy tu asistente para consultas sobre Monotributo de ARCA. ¿En qué puedo ayudarte?",
                     "sources": [],
                     "grounded": False,
                     "confidence": 1.0
@@ -46,26 +42,26 @@ class RAGService:
             if self._is_inappropriate(question):
                 return {
                     "question": question,
-                    "answer": "No puedo responder a este tipo de consultas. Estoy aquí para ayudarte con información oficial sobre Monotributo de AFIP.",
+                    "answer": "No puedo responder a este tipo de consultas. Estoy aquí para ayudarte con información oficial sobre Monotributo de ARCA.",
                     "sources": [],
                     "grounded": False,
                     "confidence": 0.0
                 }
             
-            # PASO 1: RETRIEVAL - Buscar documentos relevantes
+            # PASO 1: RETRIEVAL
             logger.info(f"Procesando consulta: {question[:50]}...")
             search_results = self.vector_store.search(question, top_k=TOP_K_RESULTS)
             
             if not search_results:
                 return {
                     "question": question,
-                    "answer": "No cuento con información en mis documentos para responder esta consulta. Te recomiendo consultar directamente en el sitio oficial de AFIP (www.afip.gob.ar).",
+                    "answer": "No cuento con información en mis documentos para responder esta consulta. Te recomiendo consultar directamente en el sitio oficial de ARCA (www.arca.gob.ar).",
                     "sources": [],
                     "grounded": False,
                     "confidence": 0.0
                 }
             
-            # PASO 2: AUGMENTATION - Preparar contexto enriquecido
+            # PASO 2: AUGMENTATION
             context_parts = []
             for i, result in enumerate(search_results[:3], 1):
                 context_parts.append(f"[FRAGMENTO {i} del documento: {result['title']}]\n{result['content']}\n")
@@ -93,7 +89,7 @@ class RAGService:
             top_similarity = search_results[0]['similarity_score']
             is_grounded = top_similarity >= SIMILARITY_THRESHOLD
             
-            # Preparar sources para respuesta
+            # Preparar fuentes para respuesta
             sources = [
                 {
                     "document_id": r['document_id'],

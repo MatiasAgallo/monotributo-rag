@@ -1,5 +1,7 @@
 import os
 from pathlib import Path
+from dotenv import load_dotenv
+load_dotenv(override=True)  # el .env tiene prioridad sobre las variables del sistema
 
 #Api Keys desde el .env
 COHERE_API_KEY = os.getenv("COHERE_API_KEY")
@@ -33,3 +35,7 @@ API_PORT = 8000
 
 #Archivo txt
 DATA_FILE = "monotributo.txt"
+
+#Fragmentacion
+CHUNK_SIZE = 1000      # caracteres máximos por fragmento
+CHUNK_OVERLAP = 1      # líneas que se repiten entre un fragmento y el siguiente

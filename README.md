@@ -1,7 +1,7 @@
-# Sistema RAG – Monotributo AFIP
+# Sistema RAG – Monotributo ARCA
 
 ## Descripción
-Este proyecto implementa un **Asistente Virtual basado en una arquitectura RAG (Retrieval-Augmented Generation)** para responder consultas sobre el **Régimen de Monotributo de AFIP Argentina**, utilizando exclusivamente documentación oficial como base de conocimiento.
+Este proyecto implementa un **Asistente Virtual basado en una arquitectura RAG (Retrieval-Augmented Generation)** para responder consultas sobre el **Régimen de Monotributo de ARCA Argentina**, utilizando exclusivamente documentación oficial como base de conocimiento.
 
 El objetivo es brindar respuestas claras, consistentes y alineadas con **buenas prácticas de IA Responsable**, evitando alucinaciones y respuestas fuera de dominio.
 
@@ -40,7 +40,7 @@ Frontend (Streamlit)
 ---
 
 ## Base de Conocimiento
-- Documentación oficial sobre Monotributo AFIP.
+- Documentación oficial sobre Monotributo ARCA.
 - Extensión total superior a 100.000 caracteres.
 - Base vectorial precargada en la carpeta `chroma_db/`.
 
@@ -60,15 +60,15 @@ El sistema aplica las siguientes reglas:
 
 ### 1. Clonar el repositorio
 ```bash
-git clone https://github.com/tuusuario/rag-monotributo-afip
+git clone https://github.com/MatiasAgallo/monotributo-rag
 cd rag-monotributo-afip
 ```
 
 ### 2. Crear entorno virtual (opcional)
 ```bash
 python -m venv venv
-source venv/bin/activate  # Linux/Mac
-venv\Scripts\activate     # Windows
+source venv/bin/activate  
+venv\Scripts\activate     
 ```
 
 ### 3. Instalar dependencias
@@ -124,6 +124,6 @@ Challenge Final – Programa Get Talent (Pi Data)
 
 ---
 
-## Disclaimer
-Este sistema no reemplaza el asesoramiento profesional ni la información oficial de AFIP.  
-Para consultas formales, visite: https://www.afip.gob.ar
+## IMPORTANTE
+Este sistema no reemplaza el asesoramiento profesional ni la información oficial de ARCA.  
+Para consultas formales, visite: https://www.arca.gob.ar

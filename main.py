@@ -21,8 +21,8 @@ logger = logging.getLogger(__name__)
 #Inicalizacion de FastApi
 
 app = FastAPI(
-    title="Sistema RAG - Monotributo AFIP",
-    description="Asistente virtual para consultas sobre Monotributo de AFIP Argentina",
+    title="Sistema RAG - Monotributo ARCA",
+    description="Asistente virtual para consultas sobre Monotributo de ARCA Argentina",
     version="1.0.0",
     docs_url="/docs",
     redoc_url="/redoc"
@@ -47,9 +47,8 @@ documents_store = {}
 
 @app.get("/", tags=["General"])
 async def root():
-    """Endpoint raíz con información del sistema"""
     return {
-        "message": "Sistema RAG - Monotributo AFIP",
+        "message": "Sistema RAG - Monotributo ARCA",
         "version": "1.0.0",
         "description": "Asistente virtual para consultas sobre Monotributo",
         "endpoints": {
@@ -184,7 +183,7 @@ def cargar_datos_iniciales():
             doc_id = str(uuid.uuid4())
             
             documents_store[doc_id] = {
-                "title": "Guía Completa Monotributo AFIP",
+                "title": "Guía Completa Monotributo ARCA",
                 "content": content,
                 "category": "Documentación Oficial"
             }
@@ -193,7 +192,7 @@ def cargar_datos_iniciales():
             logger.info("Generando embeddings... (esto puede tardar unos segundos)")
             vector_store.add_document(
                 doc_id=doc_id,
-                title="Guía Completa Monotributo AFIP",
+                title="Guía Completa Monotributo ARCA",
                 content=content,
                 category="Documentación Oficial"
             )
@@ -222,7 +221,7 @@ def cargar_datos_iniciales():
 if __name__ == "__main__":
     import uvicorn
     
-    logger.info("🚀 Iniciando Sistema RAG - Monotributo AFIP")
+    logger.info("🚀 Iniciando Sistema RAG - Monotributo ARCA")
     
     # Cargar datos automáticamente desde TXT
     cargar_datos_iniciales()

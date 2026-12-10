@@ -4,6 +4,9 @@ import cohere
 import logging
 from typing import List, Dict
 from config import *
+from chunker import dividir_en_fragmentos
+
+LOTE_EMBEDDINGS = 96  # Cohere acepta hasta 96 textos por llamada a embed
 
 logger = logging.getLogger(__name__)
 
@@ -22,34 +25,43 @@ class VectorStore:
         )
         logger.info(f"VectorStore inicializado. Documentos: {self.collection.count()}")
     
-    def add_document(self, doc_id: str, title: str, content: str, category: str = None):
-        """Agrega un documento con su embedding a la base vectorial"""
+    def add_document(self, doc_id: str, title: str, content: str, category: str = None) -> int:
+        """Divide el documento en fragmentos y guarda cada uno con su embedding"""
         try:
-            response = self.co.embed(
-                texts=[content],
-                model=EMBEDDING_MODEL,
-                input_type="search_document",
-                embedding_types=["float"]
-            )
-            #Acceder al embedding
-            embedding = response.embeddings.float[0]
-            
-            # Preparar metadata
-            metadata = {"title": title}
-            if category:
-                metadata["category"] = category
-            
-            # Almacenar en ChromaDB
-            self.collection.add(
-                embeddings=[embedding],
-                documents=[content],
-                metadatas=[metadata],
-                ids=[doc_id]
-            )
-            
+            fragmentos = dividir_en_fragmentos(content, CHUNK_SIZE, CHUNK_OVERLAP)
+            logger.info(f"Documento dividido en {len(fragmentos)} fragmentos")
+
+            # Procesamos de a lotes porque Cohere tiene un límite por llamada
+            for inicio in range(0, len(fragmentos), LOTE_EMBEDDINGS):
+                lote = fragmentos[inicio:inicio + LOTE_EMBEDDINGS]
+
+                response = self.co.embed(
+                    texts=lote,
+                    model=EMBEDDING_MODEL,
+                    input_type="search_document",
+                    embedding_types=["float"]
+                )
+
+                # Cada fragmento necesita un id único: id del documento + número de fragmento
+                ids = [f"{doc_id}_{inicio + i}" for i in range(len(lote))]
+
+                metadatas = []
+                for i in range(len(lote)):
+                    metadata = {"title": title, "document_id": doc_id, "chunk_index": inicio + i}
+                    if category:
+                        metadata["category"] = category
+                    metadatas.append(metadata)
+
+                self.collection.add(
+                    embeddings=response.embeddings.float,
+                    documents=lote,
+                    metadatas=metadatas,
+                    ids=ids
+                )
+
             logger.info(f"Documento agregado: {doc_id}")
-            return True
-        
+            return len(fragmentos)
+
         except Exception as e:
             logger.error(f"Error al agregar documento: {str(e)}")
             raise
@@ -83,7 +95,7 @@ class VectorStore:
                 
                 if similarity >= SIMILARITY_THRESHOLD:
                     search_results.append({
-                        "document_id": results['ids'][0][i],
+                        "document_id": results['metadatas'][0][i].get('document_id', results['ids'][0][i]),
                         "title": results['metadatas'][0][i].get('title', 'Sin título'),
                         "content": results['documents'][0][i],
                         "similarity_score": round(similarity, 4),

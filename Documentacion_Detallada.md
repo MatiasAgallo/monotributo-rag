@@ -1,4 +1,4 @@
-# Documentación – Sistema RAG “Monotributo AFIP”
+# Documentación – Sistema RAG “Monotributo ARCA”
 
 **Proyecto:** Asistente virtual con Recuperación Aumentada por Recuperación (RAG) para responder consultas sobre Monotributo en Argentina.  
 **Stack:** FastAPI + Cohere (Embeddings + Chat) + ChromaDB + Streamlit.  
@@ -21,7 +21,7 @@ El sistema implementa un flujo RAG clásico:
 
 ### Alcance
 - Consultas generales sobre Monotributo (inscripción, categorías, facturación, recategorización, exclusión, controles, etc.) 
-- No reemplaza asesoramiento profesional: para casos particulares recomienda consultar a contador/AFIP.
+- No reemplaza asesoramiento profesional: para casos particulares recomienda consultar a contador/ARCA.
 
 ### Fuera de alcance
 - Interpretaciones legales personalizadas.
@@ -56,7 +56,7 @@ Responsable de:
 - Validaciones previas (saludo / contenido inapropiado)
 - Retrieval (consulta a VectorStore)
 - Construcción de contexto (top 3 fragmentos)
-- Generación con Cohere Chat usando prompt “estricto”
+- Generación con Cohere usando prompt “estricto”
 - Cálculo de `grounded` según similitud del result
 
 ### 4.3 VectorStore (vector_store.py)
@@ -66,11 +66,9 @@ Responsable de:
 - Guardar documentos y metadatos
 - Realizar búsqueda semántica por similitud
 
-> Nota: el código utiliza `metadata={"hnsw:space":"cosine"}` para configurar el espacio de distancia.
-
 ### 4.4 Schemas (schemas.py)
 - Define contratos de entrada/salida con Pydantic:
-  - `QueryRequest`, `QueryResponse`, `SearchResult`
+  - `QueryRequest`, `QueryResponse`
   - `DocumentUpload`, `UploadResponse`, `HealthResponse`
 - Incluye validadores básicos (no vacío / longitudes mínimas).
 
@@ -146,7 +144,7 @@ Para robustecer casos como: “evitar exclusión sin pagar más”, se recomiend
   "sources": [
     {
       "document_id": "uuid",
-      "title": "Guía Completa Monotributo AFIP",
+      "title": "Guía Completa Monotributo ARCA",
       "content_snippet": "....",
       "similarity_score": 0.82,
       "category": "Documentación Oficial"

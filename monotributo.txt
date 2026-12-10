@@ -2220,7 +2220,7 @@ Ignorarla puede agravar la situación.
 Puede implicar multas, exclusiones o ajustes.
 
 
-Caso 11: “AFIP sabe lo que gano si no facturo todo”
+Caso 11: “ARCA sabe lo que gano si no facturo todo”
 
 
 Sí. Existen múltiples cruces de información.
@@ -3246,7 +3246,7 @@ Sí, pero solo dentro de los plazos y condiciones establecidos por la normativa 
 Puede consultarse a través de los servicios electrónicos con Clave Fiscal, en la cuenta corriente del monotributista.
 
 
-¿AFIP controla mis movimientos bancarios?
+¿ARCA controla mis movimientos bancarios?
 
 
 Sí. Existen cruces de información entre facturación, cuentas bancarias y plataformas de pago.

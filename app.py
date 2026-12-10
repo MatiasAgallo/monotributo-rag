@@ -4,7 +4,7 @@ from typing import Optional
 
 
 st.set_page_config(
-    page_title="Asistente Monotributo AFIP",
+    page_title="Asistente Monotributo ARCA",
     page_icon="🤖",
     layout="wide"
 )
@@ -46,10 +46,10 @@ st.markdown("""
 """, unsafe_allow_html=True)
 
 # Título y descripción
-st.markdown("<h1 class='main-title'>🤖 Asistente Virtual - Monotributo AFIP</h1>", unsafe_allow_html=True)
+st.markdown("<h1 class='main-title'>🤖 Asistente Virtual - Monotributo ARCA</h1>", unsafe_allow_html=True)
 st.markdown("""
 <div style='text-align: center; color: #64748b; margin-bottom: 30px;'>
-Bienvenido al asistente virtual para consultas sobre el <b>Régimen de Monotributo</b> de AFIP Argentina.<br>
+Bienvenido al asistente virtual para consultas sobre el <b>Régimen de Monotributo</b> de ARCA Argentina.<br>
 Hacé tu pregunta y obtené respuestas basadas en documentación oficial.
 </div>
 """, unsafe_allow_html=True)
@@ -105,17 +105,16 @@ with st.sidebar:
 
 # Área principal
 col_left, col_right = st.columns([2, 1])
-
+def usar_sugerencia(texto):
+    """Se ejecuta al tocar una sugerencia: carga la pregunta y pide consultarla"""
+    st.session_state.question_area = texto
+    st.session_state.consulta_automatica = True
 with col_left:
     st.subheader("💬 Hacé tu consulta")
     
-    # Input de la pregunta con estado
-    if 'question_input' not in st.session_state:
-        st.session_state.question_input = ""
-    
+ 
     question = st.text_area(
         "Escribe tu pregunta:",
-        value=st.session_state.question_input,
         placeholder="Escribe tu pregunta",
         help="Hacé preguntas sobre inscripción, categorías, facturación, recategorización, obra social, etc.",
         height=100,
@@ -138,9 +137,17 @@ with col_right:
     ]
     
     for ejemplo in ejemplos:
-        if st.button(ejemplo, key=f"btn_{ejemplo}", use_container_width=True):
-            st.session_state.question_input = ejemplo
-            st.rerun()
+            st.button(
+            ejemplo,
+            key=f"btn_{ejemplo}",
+            use_container_width=True,
+            on_click=usar_sugerencia,
+            args=(ejemplo,)
+        )
+            
+# Si se tocó una sugerencia, consultamos sin esperar al botón "Consultar"
+if st.session_state.pop("consulta_automatica", False):
+    consultar = True
 
 # Procesamos la consulta
 if consultar and question:
@@ -160,11 +167,8 @@ if consultar and question:
                 
                 # Mostrar respuesta en un contenedor destacado
                 st.markdown("### 📝 Respuesta")
-                st.markdown(f"""
-                <div class='answer-box'>
-                    {data['answer'].replace(chr(10), '<br>')}
-                </div>
-                """, unsafe_allow_html=True)
+                with st.container(border=True):
+                    st.markdown(data['answer'])
                 
                 # Métricas de confianza en columnas
                 st.markdown("### 📊 Métricas de Confianza")
@@ -249,16 +253,16 @@ if consultar and question:
 elif consultar and not question:
     st.warning("⚠️ Por favor, escribe una pregunta antes de consultar.")
 
-# Pie de Pagina
+# Pie de Paginas
 st.markdown("---")
 st.markdown("""
 <div style='text-align: center; color: #94a3b8; padding: 20px;'>
-    <p><b>Sistema RAG - Monotributo AFIP</b></p>
+    <p><b>Sistema RAG - Monotributo ARCA</b></p>
     <p>Challenge Final Get Talent 2025 | Desarrollado con IA Responsable</p>
     <p style='font-size: 12px;'>
         FastAPI • Cohere • ChromaDB • Streamlit<br>
-        ⚠️ Este sistema es educativo. Para consultas oficiales, visite 
-        <a href='https://www.afip.gob.ar' target='_blank'>www.afip.gob.ar</a>
+         Este sistema es educativo. Para consultas oficiales, visite 
+        <a href='https://www.arca.gob.ar' target='_blank'>www.arca.gob.ar</a>
     </p>
 </div>
 """, unsafe_allow_html=True)
